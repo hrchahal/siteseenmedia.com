@@ -3,21 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SiteSeen Media — Media Buying & Consulting</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <title>SiteSeen Media | Media Buying & Consulting</title>
+  <meta name="description" content="SiteSeen Media is a boutique media buying and consulting agency. We plan, buy, and optimize paid media across search, social, programmatic, video, and audio so your brand gets seen by the right people.">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --teal:       #2a9090;
-      --teal-dark:  #1e6e6e;
-      --teal-deep:  #154f4f;
-      --teal-light: #3db8b8;
-      --cream:      #f5f0e8;
-      --cream-dim:  #e8e0d0;
+      --teal:       #1f8a8a;
+      --teal-mid:   #1a6f6f;
+      --teal-deep:  #124a4a;
+      --teal-ink:   #0d3a3a;
+      --teal-light: #4cc4c4;
+      --cream:      #f6f1e7;
+      --cream-2:    #efe8da;
+      --cream-dim:  #e4dccb;
       --white:      #fdfaf5;
-      --text-mid:   rgba(245,240,232,0.6);
-      --text-soft:  rgba(245,240,232,0.35);
+      --on-dark:    rgba(246,241,231,0.66);
+      --on-dark-2:  rgba(246,241,231,0.38);
+      --on-light:   rgba(18,74,74,0.72);
+      --on-light-2: rgba(18,74,74,0.5);
+      --line-dark:  rgba(246,241,231,0.09);
+      --line-light: rgba(18,74,74,0.12);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'Outfit', system-ui, sans-serif;
     }
 
     html { scroll-behavior: smooth; }
@@ -25,22 +34,24 @@
     body {
       background: var(--teal-deep);
       color: var(--cream);
-      font-family: 'Outfit', sans-serif;
+      font-family: var(--sans);
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
+    /* grain */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-      background-size: 200px;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 220px;
       pointer-events: none;
       z-index: 100;
-      opacity: 0.7;
+      opacity: 0.6;
     }
 
-    /* NAV */
+    /* ---------- NAV ---------- */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -48,53 +59,67 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 22px 52px;
-      background: linear-gradient(to bottom, rgba(21,79,79,0.97) 0%, transparent 100%);
+      padding: 20px 52px;
+      transition: background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+    }
+    nav.scrolled {
+      background: rgba(13,58,58,0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 14px 52px;
+      box-shadow: 0 1px 0 rgba(246,241,231,0.08);
     }
 
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-    }
-
+    .nav-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
     .nav-logo img {
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
+      width: 42px; height: 42px;
+      border-radius: 10px;
       object-fit: cover;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
     }
-
     .nav-wordmark {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
+      font-family: var(--serif);
+      font-size: 1.4rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: var(--cream);
     }
-
     .nav-wordmark span { font-weight: 300; font-style: italic; }
 
-    .nav-links {
-      display: flex;
-      gap: 36px;
-      list-style: none;
-    }
-
+    .nav-links { display: flex; gap: 34px; list-style: none; align-items: center; }
     .nav-links a {
-      font-size: 0.8rem;
-      font-weight: 400;
-      letter-spacing: 0.12em;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--text-mid);
+      color: var(--on-dark);
       text-decoration: none;
+      position: relative;
+      padding-bottom: 4px;
       transition: color 0.2s;
     }
-
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 100%; height: 1px;
+      background: var(--teal-light);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
     .nav-links a:hover { color: var(--cream); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav-cta {
+      font-size: 0.74rem !important;
+      padding: 10px 18px !important;
+      border: 1px solid rgba(246,241,231,0.35);
+      border-radius: 999px;
+      color: var(--cream) !important;
+    }
+    .nav-cta::after { display: none; }
+    .nav-cta:hover { background: var(--cream); color: var(--teal-deep) !important; border-color: var(--cream); }
 
-    /* HERO */
+    /* ---------- HERO ---------- */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -103,73 +128,107 @@
       align-items: center;
       text-align: center;
       position: relative;
-      padding: 120px 40px 100px;
+      padding: 140px 40px 110px;
       overflow: hidden;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 40%, rgba(31,138,138,0.35) 0%, transparent 70%),
+        linear-gradient(180deg, var(--teal-ink) 0%, var(--teal-deep) 60%, var(--teal-deep) 100%);
     }
 
-    .hero::after {
-      content: '';
+    /* drifting orbs */
+    .orb {
       position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 800px; height: 800px;
-      background: radial-gradient(ellipse, rgba(42,144,144,0.22) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(70px);
       pointer-events: none;
+      opacity: 0.55;
+      mix-blend-mode: screen;
     }
+    .orb-1 { width: 520px; height: 520px; background: #1f8a8a; top: -140px; left: -120px; animation: drift1 22s ease-in-out infinite alternate; }
+    .orb-2 { width: 420px; height: 420px; background: #4cc4c4; bottom: -160px; right: -100px; opacity: 0.32; animation: drift2 26s ease-in-out infinite alternate; }
+    .orb-3 { width: 260px; height: 260px; background: #f6f1e7; top: 55%; left: 12%; opacity: 0.08; animation: drift1 30s ease-in-out infinite alternate-reverse; }
 
     .hero-bg-logo {
       position: absolute;
       top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: min(70vw, 600px);
-      opacity: 0.04;
+      transform: translate(-50%, -50%) rotate(-6deg);
+      width: min(78vw, 720px);
+      opacity: 0.045;
       pointer-events: none;
-      filter: blur(2px);
+      filter: blur(1.5px);
+      mix-blend-mode: screen;
+      border-radius: 18%;
+      -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 40%, transparent 100%);
+      mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 40%, transparent 100%);
     }
 
     .hero-eyebrow {
-      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.7rem;
       font-weight: 500;
-      letter-spacing: 0.28em;
+      letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--teal-light);
-      margin-bottom: 28px;
+      margin-bottom: 34px;
       opacity: 0;
       animation: fadeUp 0.9s ease forwards 0.3s;
     }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; width: 36px; height: 1px; background: var(--teal-light); opacity: 0.6;
+    }
 
-    .hero-logo-mark {
-      width: min(160px, 30vw);
-      border-radius: 20px;
-      margin-bottom: 40px;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.35), 0 0 0 1px rgba(245,240,232,0.08);
+    .logo-ring {
+      position: relative;
+      width: min(176px, 34vw);
+      aspect-ratio: 1;
+      margin-bottom: 44px;
       opacity: 0;
       animation: fadeUp 1s ease forwards 0.5s;
     }
+    .logo-ring img {
+      width: 100%; height: 100%;
+      border-radius: 24px;
+      object-fit: cover;
+      box-shadow: 0 40px 90px rgba(0,0,0,0.45), 0 0 0 1px rgba(246,241,231,0.1);
+      position: relative; z-index: 2;
+    }
+    .logo-ring::before, .logo-ring::after {
+      content: '';
+      position: absolute;
+      inset: -22px;
+      border-radius: 50%;
+      border: 1px solid rgba(76,196,196,0.35);
+      z-index: 1;
+    }
+    .logo-ring::after {
+      inset: -46px;
+      border-color: rgba(246,241,231,0.08);
+      border-style: dashed;
+      animation: spin 60s linear infinite;
+    }
 
     .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(3.2rem, 8vw, 7.5rem);
+      font-family: var(--serif);
+      font-size: clamp(3.4rem, 8.6vw, 8rem);
       font-weight: 300;
-      line-height: 1.05;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
       color: var(--cream);
-      max-width: 900px;
+      max-width: 960px;
       opacity: 0;
       animation: fadeUp 1s ease forwards 0.7s;
     }
-
-    .hero h1 em {
-      font-style: italic;
-      color: var(--teal-light);
-    }
+    .hero h1 em { font-style: italic; color: var(--teal-light); font-weight: 400; }
 
     .hero-sub {
-      margin-top: 28px;
-      font-size: 1.05rem;
+      margin-top: 30px;
+      font-size: 1.12rem;
       font-weight: 300;
       line-height: 1.7;
-      color: var(--text-mid);
-      max-width: 520px;
+      color: var(--on-dark);
+      max-width: 580px;
       opacity: 0;
       animation: fadeUp 0.9s ease forwards 0.9s;
     }
@@ -177,383 +236,520 @@
     .hero-cta-row {
       margin-top: 48px;
       display: flex;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
       justify-content: center;
       opacity: 0;
       animation: fadeUp 0.9s ease forwards 1.1s;
     }
 
-    .btn-primary {
-      background: var(--cream);
-      color: var(--teal-deep);
-      border: none;
-      padding: 15px 36px;
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
+    .btn {
+      padding: 16px 36px;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      border-radius: 3px;
+      border-radius: 999px;
       cursor: pointer;
       text-decoration: none;
-      display: inline-block;
-      transition: background 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.25s, border-color 0.25s, transform 0.2s, box-shadow 0.25s, color 0.25s;
     }
-
-    .btn-primary:hover { background: var(--white); transform: translateY(-2px); }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--cream);
-      border: 1px solid rgba(245,240,232,0.3);
-      padding: 15px 36px;
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      border-radius: 3px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-      transition: border-color 0.2s, transform 0.15s;
-    }
-
+    .btn-primary { background: var(--cream); color: var(--teal-deep); border: 1px solid var(--cream); font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
+    .btn-primary:hover { background: var(--white); transform: translateY(-2px); box-shadow: 0 18px 40px rgba(0,0,0,0.3); }
+    .btn-outline { background: transparent; color: var(--cream); border: 1px solid rgba(246,241,231,0.35); font-weight: 400; }
     .btn-outline:hover { border-color: var(--cream); transform: translateY(-2px); }
+    .btn .arrow { transition: transform 0.25s; }
+    .btn:hover .arrow { transform: translateX(4px); }
+
+    /* on cream sections */
+    .on-cream .btn-primary { background: var(--teal-deep); color: var(--cream); border-color: var(--teal-deep); }
+    .on-cream .btn-primary:hover { background: var(--teal-ink); }
 
     .scroll-hint {
       position: absolute;
-      bottom: 36px;
+      bottom: 34px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      color: var(--text-soft);
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
+      color: var(--on-dark-2);
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       opacity: 0;
       animation: fadeUp 0.9s ease forwards 1.4s;
     }
-
     .scroll-line {
-      width: 1px;
-      height: 40px;
+      width: 1px; height: 44px;
       background: linear-gradient(to bottom, var(--teal-light), transparent);
       animation: scrollPulse 2s ease-in-out infinite;
     }
 
-    /* SERVICES */
-    .section {
-      padding: 100px 52px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
+    /* ---------- SHARED ---------- */
+    .section { padding: 120px 52px; max-width: 1200px; margin: 0 auto; position: relative; }
 
     .section-label {
-      font-size: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.68rem;
       font-weight: 500;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--teal-light);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
+    .section-label::before { content: ''; width: 28px; height: 1px; background: currentColor; opacity: 0.7; }
+    .on-cream .section-label { color: var(--teal); }
 
     .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5.4vw, 4.4rem);
       font-weight: 300;
-      line-height: 1.1;
+      line-height: 1.05;
+      letter-spacing: -0.005em;
       color: var(--cream);
+      max-width: 680px;
+    }
+    .section-title em { font-style: italic; color: var(--teal-light); font-weight: 400; }
+    .on-cream .section-title { color: var(--teal-deep); }
+    .on-cream .section-title em { color: var(--teal); }
+
+    .section-intro {
+      font-size: 1.08rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--on-dark);
       max-width: 600px;
-      margin-bottom: 64px;
+      margin-top: 26px;
+    }
+    .on-cream .section-intro { color: var(--on-light); }
+
+    /* cream band */
+    .on-cream {
+      background: linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+      color: var(--teal-deep);
+      position: relative;
+    }
+    .on-cream .grain-mask { position: absolute; inset: 0; pointer-events: none; }
+
+    /* ---------- APPROACH ---------- */
+    .approach .section { padding: 110px 52px; text-align: center; }
+    .approach .statement {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      font-weight: 300;
+      line-height: 1.3;
+      color: var(--teal-deep);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .approach .statement em { font-style: italic; color: var(--teal); font-weight: 400; }
+    .approach .big-s {
+      position: absolute;
+      right: -40px; top: 50%;
+      transform: translateY(-50%);
+      width: 360px;
+      opacity: 0.06;
+      pointer-events: none;
+      border-radius: 60px;
+      mix-blend-mode: multiply;
     }
 
-    .section-title em { font-style: italic; color: var(--teal-light); }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-    }
+    /* ---------- SERVICES ---------- */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 72px; }
 
     .service-card {
-      background: rgba(42,144,144,0.08);
-      border: 1px solid rgba(245,240,232,0.07);
-      padding: 44px 36px;
       position: relative;
+      background: linear-gradient(160deg, rgba(31,138,138,0.16) 0%, rgba(31,138,138,0.04) 100%);
+      border: 1px solid var(--line-dark);
+      border-radius: 20px;
+      padding: 48px 38px 44px;
       overflow: hidden;
-      transition: background 0.3s;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
-
-    .service-card::before {
-      content: '';
+    .service-card::after {
+      content: attr(data-num);
       position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 2px;
-      background: linear-gradient(90deg, var(--teal-light), transparent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s ease;
-    }
-
-    .service-card:hover { background: rgba(42,144,144,0.16); }
-    .service-card:hover::before { transform: scaleX(1); }
-
-    .service-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 3rem;
+      right: 22px; top: 8px;
+      font-family: var(--serif);
+      font-size: 7rem;
       font-weight: 300;
-      color: rgba(61,184,184,0.2);
       line-height: 1;
-      margin-bottom: 24px;
+      color: rgba(76,196,196,0.09);
+      pointer-events: none;
+      transition: color 0.35s;
     }
+    .service-card:hover { transform: translateY(-6px); border-color: rgba(76,196,196,0.4); box-shadow: 0 30px 60px rgba(0,0,0,0.3); }
+    .service-card:hover::after { color: rgba(76,196,196,0.18); }
+
+    .service-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: rgba(76,196,196,0.12);
+      border: 1px solid rgba(76,196,196,0.3);
+      display: grid; place-items: center;
+      margin-bottom: 28px;
+      color: var(--teal-light);
+    }
+    .service-icon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
     .service-name {
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 500;
+      line-height: 1.15;
       color: var(--cream);
       margin-bottom: 14px;
     }
+    .service-desc { font-size: 0.95rem; font-weight: 300; line-height: 1.75; color: var(--on-dark); }
 
-    .service-desc {
-      font-size: 0.9rem;
+    /* ---------- MARQUEE ---------- */
+    .marquee {
+      background: var(--teal);
+      color: var(--cream);
+      overflow: hidden;
+      border-top: 1px solid rgba(246,241,231,0.15);
+      border-bottom: 1px solid rgba(246,241,231,0.15);
+      padding: 18px 0;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 40s linear infinite;
+    }
+    .marquee span {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      padding: 0 28px;
+      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 28px;
+    }
+    .marquee span::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--cream); opacity: 0.6; }
+
+    /* ---------- CHANNELS ---------- */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 72px;
+    }
+    .channel-tile {
+      position: relative;
+      background: rgba(246,241,231,0.03);
+      border: 1px solid var(--line-dark);
+      border-radius: 16px;
+      padding: 26px 24px 24px;
+      transition: transform 0.3s, border-color 0.3s, background 0.3s;
+      overflow: hidden;
+    }
+    .channel-tile::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120px 80px at 20% 0%, rgba(76,196,196,0.22), transparent 70%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .channel-tile:hover { transform: translateY(-4px); border-color: rgba(76,196,196,0.45); background: rgba(246,241,231,0.05); }
+    .channel-tile:hover::before { opacity: 1; }
+    .channel-tile-featured {
+      background: linear-gradient(160deg, rgba(76,196,196,0.18) 0%, rgba(76,196,196,0.05) 100%);
+      border-color: rgba(76,196,196,0.4);
+    }
+    .channel-cat {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--teal-light);
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .channel-name {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .channel-note { font-size: 0.84rem; font-weight: 300; color: var(--on-dark); line-height: 1.5; position: relative; }
+
+    .channels-foot {
+      margin-top: 56px;
+      padding: 28px 32px;
+      border-left: 2px solid var(--teal-light);
+      background: rgba(76,196,196,0.06);
+      border-radius: 0 14px 14px 0;
+      font-size: 0.98rem;
       font-weight: 300;
       line-height: 1.7;
-      color: var(--text-mid);
+      color: var(--on-dark);
+      max-width: 720px;
     }
+    .channels-foot strong { color: var(--cream); font-weight: 500; }
 
-    /* ABOUT SPLIT */
-    .split-section {
-      padding: 100px 52px;
-      background: rgba(42,144,144,0.06);
-      border-top: 1px solid rgba(245,240,232,0.06);
-      border-bottom: 1px solid rgba(245,240,232,0.06);
+    /* ---------- PROCESS (cream) ---------- */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 36px;
+      margin-top: 80px;
+      position: relative;
     }
+    .process-grid::before {
+      content: '';
+      position: absolute;
+      left: 28px; right: 28px; top: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--teal) 15%, var(--teal) 85%, transparent);
+      opacity: 0.35;
+    }
+    .step-num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      border: 1px solid var(--teal);
+      background: var(--cream);
+      display: grid; place-items: center;
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--teal-deep);
+      margin-bottom: 26px;
+      position: relative;
+      box-shadow: 0 0 0 8px var(--cream);
+    }
+    .step-name { font-family: var(--serif); font-size: 1.55rem; font-weight: 500; color: var(--teal-deep); margin-bottom: 10px; }
+    .step-desc { font-size: 0.93rem; font-weight: 300; line-height: 1.7; color: var(--on-light); }
 
+    /* ---------- ABOUT ---------- */
+    .about { position: relative; overflow: hidden; }
+    .about .orb-4 { width: 600px; height: 600px; background: #1f8a8a; left: -200px; top: 50%; transform: translateY(-50%); opacity: 0.3; }
     .split-inner {
       max-width: 1200px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 90px;
       align-items: center;
+      position: relative;
     }
-
-    .split-logo-wrap { display: flex; justify-content: center; }
-
+    .split-logo-wrap { display: flex; justify-content: center; position: relative; }
+    .split-logo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -28px;
+      border-radius: 40px;
+      border: 1px solid rgba(76,196,196,0.25);
+      transform: rotate(-4deg);
+    }
+    .split-logo-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -56px;
+      border-radius: 56px;
+      border: 1px solid rgba(246,241,231,0.07);
+      transform: rotate(5deg);
+    }
     .split-logo-wrap img {
-      width: min(340px, 100%);
-      border-radius: 24px;
-      box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+      width: min(360px, 100%);
+      border-radius: 28px;
+      box-shadow: 0 50px 110px rgba(0,0,0,0.5);
+      position: relative; z-index: 1;
     }
-
-    .split-body {
-      font-size: 1rem;
-      font-weight: 300;
-      line-height: 1.8;
-      color: var(--text-mid);
-      margin-bottom: 40px;
-    }
+    .split-body { font-size: 1.02rem; font-weight: 300; line-height: 1.85; color: var(--on-dark); margin-top: 26px; }
+    .split-body + .split-body { margin-top: 16px; }
+    .split-content .btn { margin-top: 36px; }
 
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-      margin-top: 48px;
+      gap: 20px;
+      margin-top: 52px;
     }
-
-    .stat-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.4rem;
-      font-weight: 300;
-      color: var(--teal-light);
-      line-height: 1;
+    .stat-item {
+      padding: 22px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--line-dark);
+      background: rgba(246,241,231,0.03);
     }
+    .stat-num { font-family: var(--serif); font-size: 2.4rem; font-weight: 400; color: var(--teal-light); line-height: 1; }
+    .stat-label { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark); margin-top: 8px; white-space: nowrap; }
 
-    .stat-label {
-      font-size: 0.78rem;
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      color: var(--text-mid);
-      margin-top: 6px;
-    }
-
-    /* CTA BAND */
-    .cta-band {
-      padding: 100px 52px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-band::before {
-      content: '';
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 600px; height: 400px;
-      background: radial-gradient(ellipse, rgba(42,144,144,0.2) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
+    /* ---------- CTA (cream) ---------- */
+    .cta-band { text-align: center; position: relative; overflow: hidden; }
+    .cta-band .section { padding: 130px 52px; }
     .cta-band h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-family: var(--serif);
+      font-size: clamp(3rem, 6.5vw, 6rem);
       font-weight: 300;
-      line-height: 1.08;
-      color: var(--cream);
-      max-width: 700px;
-      margin: 0 auto 32px;
+      line-height: 1.02;
+      color: var(--teal-deep);
+      max-width: 760px;
+      margin: 0 auto 28px;
     }
-
-    .cta-band h2 em { font-style: italic; color: var(--teal-light); }
+    .cta-band h2 em { font-style: italic; color: var(--teal); font-weight: 400; }
+    .cta-sub {
+      color: var(--on-light);
+      font-size: 1.02rem;
+      font-weight: 300;
+      line-height: 1.7;
+      margin: 0 auto 40px;
+      max-width: 500px;
+    }
+    .cta-band .big-s {
+      position: absolute;
+      left: -80px; bottom: -120px;
+      width: 440px;
+      opacity: 0.07;
+      pointer-events: none;
+      border-radius: 70px;
+      mix-blend-mode: multiply;
+      transform: rotate(8deg);
+    }
 
     .notify-form {
       display: inline-flex;
-      border: 1px solid rgba(245,240,232,0.2);
-      border-radius: 4px;
+      border: 1px solid var(--line-light);
+      border-radius: 999px;
       overflow: hidden;
-      margin-top: 16px;
+      background: var(--white);
+      box-shadow: 0 20px 50px rgba(18,74,74,0.12);
+      padding: 6px;
+      position: relative;
     }
-
     .notify-form input {
-      background: rgba(245,240,232,0.06);
+      background: transparent;
       border: none;
       outline: none;
-      padding: 16px 24px;
-      color: var(--cream);
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.9rem;
-      width: 280px;
-    }
-
-    .notify-form input::placeholder { color: var(--text-soft); }
-
-    .notify-form button {
-      background: var(--cream);
+      padding: 14px 22px;
       color: var(--teal-deep);
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      width: 290px;
+    }
+    .notify-form input::placeholder { color: var(--on-light-2); }
+    .notify-form button {
+      background: var(--teal-deep);
+      color: var(--cream);
       border: none;
-      padding: 16px 28px;
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.82rem;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-family: var(--sans);
+      font-size: 0.8rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       cursor: pointer;
       transition: background 0.2s;
       white-space: nowrap;
     }
-
-    .notify-form button:hover { background: var(--white); }
+    .notify-form button:hover { background: var(--teal-ink); }
+    .notify-form button:disabled { opacity: 0.7; cursor: default; }
 
     .confirm-msg {
       display: none;
-      margin-top: 20px;
-      font-size: 0.9rem;
-      color: var(--teal-light);
+      margin-top: 22px;
+      font-size: 0.92rem;
+      color: var(--teal);
       font-weight: 500;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
+      position: relative;
     }
-
     .confirm-msg.show { display: block; }
 
-    /* FOOTER */
+    /* ---------- FOOTER ---------- */
     footer {
-      border-top: 1px solid rgba(245,240,232,0.07);
-      padding: 36px 52px;
+      background: var(--teal-ink);
+      border-top: 1px solid var(--line-dark);
+      padding: 40px 52px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
+    .footer-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .footer-logo img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; }
+    .footer-wordmark { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; color: var(--on-dark); letter-spacing: 0.04em; }
+    .footer-right { font-size: 0.74rem; color: var(--on-dark-2); letter-spacing: 0.06em; }
 
-    .footer-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
+    /* ---------- ANIMATIONS ---------- */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes scrollPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes drift1 { from { transform: translate(0,0); } to { transform: translate(60px, 40px); } }
+    @keyframes drift2 { from { transform: translate(0,0); } to { transform: translate(-50px, -60px); } }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    .footer-logo img {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      object-fit: cover;
-    }
-
-    .footer-wordmark {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text-mid);
-      letter-spacing: 0.04em;
-    }
-
-    .footer-right {
-      font-size: 0.75rem;
-      color: var(--text-soft);
-      letter-spacing: 0.06em;
-    }
-
-    /* ANIMATIONS */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes scrollPulse {
-      0%, 100% { opacity: 0.4; }
-      50%       { opacity: 1; }
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* RESPONSIVE */
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .logo-ring::after, .marquee-track { animation: none !important; }
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1000px) {
+      .channel-grid { grid-template-columns: repeat(3, 1fr); }
+    }
     @media (max-width: 900px) {
-      nav { padding: 20px 24px; }
+      nav, nav.scrolled { padding-left: 22px; padding-right: 22px; }
       .nav-links { display: none; }
-      .section, .split-section, .cta-band { padding: 72px 24px; }
-      footer { padding: 28px 24px; flex-direction: column; gap: 16px; text-align: center; }
-      .services-grid { grid-template-columns: 1fr; }
-      .split-inner { grid-template-columns: 1fr; gap: 48px; }
+      .section, .approach .section, .cta-band .section { padding: 80px 22px; }
+      footer { padding: 30px 22px; flex-direction: column; gap: 14px; text-align: center; }
+      .services-grid { grid-template-columns: 1fr; gap: 14px; }
+      .channel-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .process-grid { grid-template-columns: 1fr 1fr; gap: 34px; }
+      .process-grid::before { display: none; }
+      .split-inner { grid-template-columns: 1fr; gap: 64px; }
       .split-logo-wrap { order: -1; }
-      .notify-form input { width: 180px; }
+      .notify-form { flex-direction: column; border-radius: 22px; width: 100%; max-width: 420px; }
+      .notify-form input { width: 100%; text-align: center; }
+      .approach .big-s, .cta-band .big-s { display: none; }
+    }
+    @media (max-width: 540px) {
+      .process-grid { grid-template-columns: 1fr; }
+      .channel-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr; }
+      .hero-eyebrow::before, .hero-eyebrow::after { width: 18px; }
     }
   </style>
 </head>
 <body>
 
-<nav>
+<nav id="nav">
   <a href="#" class="nav-logo">
     <img src="logo.jpg" alt="SiteSeen Media logo">
     <span class="nav-wordmark">SiteSeen <span>Media</span></span>
   </a>
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
+    <li><a href="#channels">Channels</a></li>
+    <li><a href="#process">Process</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Book a Call</a></li>
   </ul>
 </nav>
 
+<!-- HERO -->
 <section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
   <img src="logo.jpg" alt="" class="hero-bg-logo" aria-hidden="true">
-  <p class="hero-eyebrow">Media Buying & Consulting</p>
-  <img src="logo.jpg" alt="SiteSeen Media" class="hero-logo-mark">
+  <p class="hero-eyebrow">Media Buying &amp; Consulting</p>
+  <div class="logo-ring"><img src="logo.jpg" alt="SiteSeen Media"></div>
   <h1>Your brand,<br><em>finally seen.</em></h1>
-  <p class="hero-sub">SiteSeen Media is a boutique media buying and consulting agency. We place your message in front of the right audience — with precision, strategy, and no wasted spend.</p>
+  <p class="hero-sub">SiteSeen Media is a boutique media buying and consulting agency. We plan, buy, and optimize paid media across search, social, programmatic, video, and audio, putting your message in front of the right people at the right moment, with no wasted spend.</p>
   <div class="hero-cta-row">
-    <a href="#contact" class="btn-primary">Work With Us</a>
-    <a href="#services" class="btn-outline">Our Services</a>
+    <a href="#contact" class="btn btn-primary">Book a Strategy Call <span class="arrow">→</span></a>
+    <a href="#services" class="btn btn-outline">See What We Do</a>
   </div>
   <div class="scroll-hint">
     <div class="scroll-line"></div>
@@ -561,68 +757,143 @@
   </div>
 </section>
 
+<!-- APPROACH -->
+<section class="approach on-cream">
+  <div class="section">
+    <img src="logo.jpg" alt="" class="big-s" aria-hidden="true">
+    <p class="section-label reveal">Our Approach</p>
+    <p class="statement reveal">Reach is easy to buy. Results take discipline. We build every plan around your goals, place every dollar with intent, and keep optimizing until <em>the numbers prove it was worth it.</em></p>
+  </div>
+</section>
+
+<!-- SERVICES -->
 <section id="services">
   <div class="section">
     <p class="section-label reveal">What We Do</p>
     <h2 class="section-title reveal">Strategic media,<br><em>expertly placed.</em></h2>
+    <p class="section-intro reveal">From the first plan to the last optimization, we manage your media with the precision of a performance team and the care of a partner who treats your budget like it's our own.</p>
     <div class="services-grid">
-      <div class="service-card reveal">
-        <div class="service-num">01</div>
+      <div class="service-card reveal" data-num="01">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
         <div class="service-name">Paid Media Buying</div>
-        <p class="service-desc">Programmatic display, CTV, audio, native, and social — we manage your spend across every channel to maximize reach and ROI.</p>
+        <p class="service-desc">Search, social, programmatic display and video, CTV, and audio. We set up, manage, and optimize your campaigns across every channel to maximize reach, efficiency, and return.</p>
       </div>
-      <div class="service-card reveal">
-        <div class="service-num">02</div>
-        <div class="service-name">Media Strategy & Planning</div>
-        <p class="service-desc">Full-funnel strategy built around your goals. We map the right channels, audiences, and timing before a single dollar is spent.</p>
+      <div class="service-card reveal" data-num="02">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M4 19h16M4 19V5M4 15l5-5 4 4 7-7"/><path d="M16 7h4v4"/></svg></div>
+        <div class="service-name">Media Strategy &amp; Planning</div>
+        <p class="service-desc">Full-funnel strategy built around your goals. We map the right channels, audiences, budgets, and timing before a single dollar is spent.</p>
       </div>
-      <div class="service-card reveal">
-        <div class="service-num">03</div>
-        <div class="service-name">Consulting & Audits</div>
-        <p class="service-desc">Already running ads? We audit your existing campaigns, identify waste, and give you a clear roadmap to better performance.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="about" class="split-section">
-  <div class="split-inner">
-    <div class="split-logo-wrap reveal">
-      <img src="logo.jpg" alt="SiteSeen Media">
-    </div>
-    <div class="split-content">
-      <p class="section-label reveal">Why SiteSeen</p>
-      <h2 class="section-title reveal">Boutique focus.<br><em>Agency results.</em></h2>
-      <p class="split-body reveal">We're not a holding company. We're a tight, experienced team of media buyers and strategists who treat your budget like it's our own. No layers of account managers — just direct access to the people doing the work.</p>
-      <a href="#contact" class="btn-primary reveal">Let's Talk</a>
-      <div class="stats-row">
-        <div class="stat-item reveal">
-          <div class="stat-num">Full</div>
-          <div class="stat-label">Funnel Coverage</div>
-        </div>
-        <div class="stat-item reveal">
-          <div class="stat-num">Zero</div>
-          <div class="stat-label">Wasted Spend</div>
-        </div>
-        <div class="stat-item reveal">
-          <div class="stat-num">Direct</div>
-          <div class="stat-label">Expert Access</div>
-        </div>
+      <div class="service-card reveal" data-num="03">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M8 11h6M11 8v6"/></svg></div>
+        <div class="service-name">Consulting &amp; Audits</div>
+        <p class="service-desc">Already running campaigns? We audit what's live, find the waste, and hand you a clear roadmap to stronger performance, whether we run it or your team does.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="cta-band">
-  <p class="section-label reveal">Get In Touch</p>
-  <h2 class="reveal">Ready to be<br><em>seen?</em></h2>
-  <p style="color:var(--text-mid);font-size:0.95rem;font-weight:300;margin-bottom:32px;max-width:440px;margin-left:auto;margin-right:auto;" class="reveal">Drop your email and we'll reach out to schedule a free strategy call.</p>
-  <div class="notify-form reveal" id="notifyForm">
-    <input type="email" id="emailInput" placeholder="your@email.com" />
-    <button onclick="handleNotify()">Get In Touch</button>
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Google Ads</span><span>Meta</span><span>TikTok</span><span>YouTube</span><span>Microsoft Ads</span><span>LinkedIn</span><span>Pinterest</span><span>Snapchat</span><span>Reddit</span><span>Nextdoor</span><span>Spotify</span><span>Programmatic</span>
+    <span>Google Ads</span><span>Meta</span><span>TikTok</span><span>YouTube</span><span>Microsoft Ads</span><span>LinkedIn</span><span>Pinterest</span><span>Snapchat</span><span>Reddit</span><span>Nextdoor</span><span>Spotify</span><span>Programmatic</span>
   </div>
-  <div class="confirm-msg" id="confirmMsg">✓ &nbsp;Got it — we'll be in touch soon.</div>
-  <div class="confirm-msg" id="errorMsg" style="color:#ff8080;">Something went wrong — please try again.</div>
+</div>
+
+<!-- CHANNELS -->
+<section id="channels">
+  <div class="section">
+    <p class="section-label reveal">Where We Buy</p>
+    <h2 class="section-title reveal">The right channels<br><em>for the right audience.</em></h2>
+    <p class="section-intro reveal">We buy on the platforms where your customers already spend their time, from the big self-serve networks to programmatic inventory across the open web. On self-serve platforms, every account is opened in your name, so you own the data, the history, and the relationship from day one.</p>
+
+    <div class="channel-grid">
+      <div class="channel-tile reveal"><div class="channel-cat">Search</div><div class="channel-name">Google Ads</div><div class="channel-note">Search, Shopping, Display, Demand Gen</div></div>
+      <div class="channel-tile reveal"><div class="channel-cat">Search</div><div class="channel-name">Microsoft Ads</div><div class="channel-note">Bing and partner search</div></div>
+      <div class="channel-tile reveal"><div class="channel-cat">Social</div><div class="channel-name">Meta</div><div class="channel-note">Facebook and Instagram</div></div>
+      <div class="channel-tile reveal"><div class="channel-cat">Social</div><div class="channel-name">TikTok</div><div class="channel-note">In-feed and Spark Ads</div></div>
+      <div class="channel-tile reveal"><div class="channel-cat">Social</div><div class="channel-name">LinkedIn</div><div class="channel-note">B2B and professional targeting</div></div>
+      <div class="channel-tile reveal"><div class="channel-cat">Social</div><div class="channel-name">Pinterest</div><div class="channel-note">Discovery and shopping</div></div>
+      <div class="channel-tile reveal"><div class="channel-cat">Social</div><div class="channel-name">Snapchat</div><div class="channel-note">Younger audiences</div></div>
+      <div class="channel-tile reveal"><div class="channel-cat">Social</div><div class="channel-name">Reddit</div><div class="channel-note">Interest-based communities</div></div>
+      <div class="channel-tile reveal"><div class="channel-cat">Local</div><div class="channel-name">Nextdoor</div><div class="channel-note">Neighborhood reach</div></div>
+      <div class="channel-tile reveal"><div class="channel-cat">Video</div><div class="channel-name">YouTube</div><div class="channel-note">In-stream, Shorts, and CTV</div></div>
+      <div class="channel-tile reveal"><div class="channel-cat">Audio</div><div class="channel-name">Spotify</div><div class="channel-note">Audio and podcast ads</div></div>
+      <div class="channel-tile channel-tile-featured reveal"><div class="channel-cat">Programmatic</div><div class="channel-name">Open Web</div><div class="channel-note">Display, video, CTV, and audio across premium publishers and streaming apps</div></div>
+    </div>
+
+    <p class="channels-foot reveal"><strong>Not sure which channels fit your goals?</strong> That's exactly what the strategy work is for. We'll recommend a mix based on your audience and budget, not on what's trendy.</p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="on-cream">
+  <div class="section">
+    <p class="section-label reveal">How We Work</p>
+    <h2 class="section-title reveal">A clear path from<br><em>first call to results.</em></h2>
+    <div class="process-grid">
+      <div class="reveal">
+        <div class="step-num">1</div>
+        <div class="step-name">Discover</div>
+        <p class="step-desc">We start with your goals, your audience, and what's already in place. No assumptions, just a clear picture of where you are.</p>
+      </div>
+      <div class="reveal">
+        <div class="step-num">2</div>
+        <div class="step-name">Plan</div>
+        <p class="step-desc">We build the channel mix, budget split, and creative plan around those goals. You see the whole strategy before anything launches.</p>
+      </div>
+      <div class="reveal">
+        <div class="step-num">3</div>
+        <div class="step-name">Launch</div>
+        <p class="step-desc">Campaigns go live with tracking and reporting in place from day one, so you're never guessing what's working.</p>
+      </div>
+      <div class="reveal">
+        <div class="step-num">4</div>
+        <div class="step-name">Optimize</div>
+        <p class="step-desc">We watch performance closely, shift spend toward what's working, and keep refining. Every week the plan gets sharper.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="orb orb-4"></div>
+  <div class="section">
+    <div class="split-inner">
+      <div class="split-logo-wrap reveal">
+        <img src="logo.jpg" alt="SiteSeen Media">
+      </div>
+      <div class="split-content">
+        <p class="section-label reveal">Why SiteSeen</p>
+        <h2 class="section-title reveal">Boutique focus.<br><em>Agency results.</em></h2>
+        <p class="split-body reveal">We're not a holding company. We're a tight, experienced team of media buyers and strategists who've spent years running performance campaigns, and who know what it takes to make a budget perform.</p>
+        <p class="split-body reveal">There are no layers of account managers here. You get direct access to the people doing the work, honest reporting on what's happening with your money, and a partner who's as invested in the results as you are.</p>
+        <a href="#contact" class="btn btn-primary reveal">Let's Talk <span class="arrow">→</span></a>
+        <div class="stats-row">
+          <div class="stat-item reveal"><div class="stat-num">Full</div><div class="stat-label">Funnel Coverage</div></div>
+          <div class="stat-item reveal"><div class="stat-num">Zero</div><div class="stat-label">Wasted Spend</div></div>
+          <div class="stat-item reveal"><div class="stat-num">Direct</div><div class="stat-label">Expert Access</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="cta-band on-cream">
+  <img src="logo.jpg" alt="" class="big-s" aria-hidden="true">
+  <div class="section">
+    <p class="section-label reveal">Get In Touch</p>
+    <h2 class="reveal">Ready to be<br><em>seen?</em></h2>
+    <p class="cta-sub reveal">Whether you're launching your first campaign or want a second set of eyes on what's already running, it starts with a conversation. Drop your email and we'll reach out to schedule a free strategy call.</p>
+    <div class="notify-form reveal" id="notifyForm">
+      <input type="email" id="emailInput" placeholder="your@email.com" />
+      <button onclick="handleNotify()">Get In Touch</button>
+    </div>
+    <div class="confirm-msg" id="confirmMsg">✓ &nbsp;Got it, we'll be in touch soon.</div>
+    <div class="confirm-msg" id="errorMsg" style="color:#b23b3b;">Something went wrong, please try again.</div>
+  </div>
 </section>
 
 <footer>
@@ -630,15 +901,21 @@
     <img src="logo.jpg" alt="SiteSeen Media">
     <span class="footer-wordmark">SiteSeen Media</span>
   </a>
-  <span class="footer-right">© 2025 SiteSeen Media. All rights reserved.</span>
+  <span class="footer-right">© 2026 SiteSeen Media. All rights reserved. &nbsp;·&nbsp; v1.5</span>
 </footer>
 
 <script>
+  // nav solidifies on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  // scroll reveal
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry, i) => {
       if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        setTimeout(() => entry.target.classList.add('visible'), i * 70);
         observer.unobserve(entry.target);
       }
     });
@@ -652,7 +929,7 @@
     const errorMsg = document.getElementById('errorMsg');
 
     if (!input.value || !input.value.includes('@')) {
-      input.style.outline = '1px solid rgba(245,240,232,0.5)';
+      input.style.outline = '1px solid rgba(18,74,74,0.5)';
       input.placeholder = 'Please enter a valid email';
       setTimeout(() => { input.style.outline = ''; input.placeholder = 'your@email.com'; }, 2000);
       return;
