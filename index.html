@@ -318,6 +318,9 @@
     .trackwrap { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 70px, #000 calc(100% - 70px), transparent); mask-image: linear-gradient(90deg, transparent, #000 70px, #000 calc(100% - 70px), transparent); }
     .strip .eyebrow { box-shadow: none; padding-right: 0; background: none; }
     @media (prefers-reduced-motion: reduce) { .c-dot, .c-dot-2, .c-pill, .c-pill-2, .c-ring, .c-grid, .c-circle { animation: none; } }
+    .rot { display: flex; margin-top: 26px; align-items: center; gap: 10px; font-size: 1.05rem; color: rgba(255,255,255,0.8); }
+    .rot b { color: var(--orange); display: inline-block; min-width: 9ch; animation: rotin 0.5s ease; }
+    @keyframes rotin { from { opacity: 0; transform: translateY(8px); } }
   </style>
 </head>
 <body>
@@ -355,6 +358,7 @@
         <a href="#contact" class="btn btn-teal">Book a strategy call</a>
         <a href="#services" class="btn btn-ghost">What we do</a>
       </div>
+      <div class="rot">Get seen on <b id="rw">Google</b></div>
     </div>
     <div class="collage" aria-hidden="true">
       <div class="c-dot"></div>
@@ -533,7 +537,7 @@
   <div class="wrap foot-in">
     <a href="#" class="brand"><svg class="logo" style="width:30px;border-radius:7px;overflow:hidden" aria-label="SiteSeen Media"><use href="#ss-logo"/></svg><span class="brand-name" style="font-size:1.1rem">SiteSeen <span>Media</span></span></a>
     <span>Media buying &amp; consulting</span>
-    <span>© 2026 SiteSeen Media &nbsp;·&nbsp; v3.8</span>
+    <span>© 2026 SiteSeen Media &nbsp;·&nbsp; v3.9</span>
   </div>
 </footer>
 
@@ -596,6 +600,13 @@
       Object.assign(k.style, { left: (ox + 0.5615 * dw) + 'px', top: (oy + 0.1265 * dh) + 'px', width: (0.1925 * dw) + 'px', height: (0.748 * dh) + 'px' });
     };
     place(); window.addEventListener('resize', place); window.addEventListener('load', place);
+  })();
+
+  (function () {
+    const b = document.getElementById('rw'); if (!b) return;
+    const W = ['Google', 'Meta', 'TikTok', 'YouTube', 'LinkedIn', 'Connected TV', 'Spotify', 'Digital billboards'];
+    let i = 0;
+    setInterval(() => { i = (i + 1) % W.length; b.textContent = W[i]; b.style.animation = 'none'; b.offsetHeight; b.style.animation = ''; }, 1800);
   })();
 </script>
 
