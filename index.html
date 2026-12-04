@@ -300,6 +300,26 @@
       nav .btn::after { width: 26px; height: 26px; }
       .brand-name { font-size: 1.1rem; }
     }
+
+    /* ---------- HERO MOTION & ACCENTS (v3.7) ---------- */
+    .hero { background: radial-gradient(circle at 74% 48%, rgba(47,157,155,0.38), rgba(13,58,58,0) 42%), radial-gradient(circle at 10% 100%, rgba(242,107,58,0.10), transparent 40%), var(--ink); }
+    .hero h1 .dotor { color: var(--orange); }
+    .hero .uline { display: block; width: 72%; height: 22px; margin-top: -4px; }
+    @keyframes fl1 { 50% { transform: translate(0, -14px); } }
+    @keyframes fl2 { 50% { transform: translate(10px, 8px); } }
+    @keyframes fl3 { 50% { transform: translate(-8px, -10px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes shim { 50% { opacity: 0.35; } }
+    .c-dot { animation: fl1 6s ease-in-out infinite; }
+    .c-dot-2 { animation: fl2 7s ease-in-out infinite; }
+    .c-pill { animation: fl3 8s ease-in-out infinite; }
+    .c-pill-2 { animation: fl2 9s ease-in-out infinite; }
+    .c-ring { border-style: dashed; animation: spin 40s linear infinite; }
+    .c-grid { animation: shim 4s ease-in-out infinite; }
+    .c-circle { animation: fl1 10s ease-in-out infinite; }
+    .trackwrap { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 70px, #000 calc(100% - 70px), transparent); mask-image: linear-gradient(90deg, transparent, #000 70px, #000 calc(100% - 70px), transparent); }
+    .strip .eyebrow { box-shadow: none; padding-right: 0; background: none; }
+    @media (prefers-reduced-motion: reduce) { .c-dot, .c-dot-2, .c-pill, .c-pill-2, .c-ring, .c-grid, .c-circle { animation: none; } }
   </style>
 </head>
 <body>
@@ -331,7 +351,7 @@
 <header class="hero">
   <div class="wrap hero-in">
     <div>
-      <h1 class="h-display">Get seen.<br><span class="alt">Get results.</span></h1>
+      <h1 class="h-display">Get seen.<br><span class="alt">Get results<span class="dotor">.</span></span><svg class="uline" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 90 4, 210 3, 396 10" stroke="#f26b3a" stroke-width="7" fill="none" stroke-linecap="round"/></svg></h1>
       <p>SiteSeen Media is a boutique media buying and consulting agency. We plan, buy, and optimize paid media across search, social, programmatic, video, audio, and digital out-of-home, so every dollar works harder and your brand lands in front of the right people.</p>
       <div class="hero-cta">
         <a href="#contact" class="btn btn-teal">Book a strategy call</a>
@@ -354,10 +374,10 @@
 <div class="strip" aria-hidden="true">
   <div class="wrap strip-in">
     <span class="eyebrow">Where we buy</span>
-    <div class="strip-track">
+    <div class="trackwrap"><div class="strip-track">
       <span>Google Ads</span><span>Meta</span><span>TikTok</span><span>YouTube</span><span>Microsoft Ads</span><span>LinkedIn</span><span>Pinterest</span><span>Snapchat</span><span>Reddit</span><span>Nextdoor</span><span>Spotify</span><span>Programmatic Display</span><span>Connected TV</span><span>Streaming Audio</span><span>Digital Out-of-Home</span>
       <span>Google Ads</span><span>Meta</span><span>TikTok</span><span>YouTube</span><span>Microsoft Ads</span><span>LinkedIn</span><span>Pinterest</span><span>Snapchat</span><span>Reddit</span><span>Nextdoor</span><span>Spotify</span><span>Programmatic Display</span><span>Connected TV</span><span>Streaming Audio</span><span>Digital Out-of-Home</span>
-    </div>
+    </div></div>
   </div>
 </div>
 
@@ -515,7 +535,7 @@
   <div class="wrap foot-in">
     <a href="#" class="brand"><svg class="logo" style="width:30px;border-radius:7px;overflow:hidden" aria-label="SiteSeen Media"><use href="#ss-logo"/></svg><span class="brand-name" style="font-size:1.1rem">SiteSeen <span>Media</span></span></a>
     <span>Media buying &amp; consulting</span>
-    <span>© 2026 SiteSeen Media &nbsp;·&nbsp; v3.6</span>
+    <span>© 2026 SiteSeen Media &nbsp;·&nbsp; v3.7</span>
   </div>
 </footer>
 
