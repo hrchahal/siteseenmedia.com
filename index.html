@@ -72,6 +72,12 @@
     .btn-white:hover { background: var(--cream); }
     .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.5); }
     .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+    .btn { gap: 12px; padding: 7px 7px 7px 22px; }
+    .btn::after { content: "\2192"; flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; letter-spacing: 0; background: #fff; color: var(--orange); transition: transform 0.25s, background 0.2s, color 0.2s; }
+    .btn:hover::after { transform: rotate(-45deg); }
+    .btn-outline::after, .btn-white::after, .btn-light::after { background: var(--ink); color: #fff; }
+    .btn-outline:hover::after { background: var(--orange); }
+    .btn-ghost::after { background: rgba(255,255,255,0.16); color: #fff; }
 
     /* ---------- NAV ---------- */
     nav {
@@ -90,7 +96,22 @@
     .nav-links a:hover { color: var(--teal); }
 
     /* ---------- HERO ---------- */
-    .hero { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+    .hero { background: var(--cream); color: var(--ink); position: relative; overflow: hidden; padding: clamp(40px, 6vw, 72px) 0 clamp(40px, 5vw, 64px); }
+    .giant { font-family: var(--display); font-weight: 900; font-stretch: 78%; text-transform: uppercase; line-height: 0.84; letter-spacing: -0.02em; text-align: center; white-space: nowrap; }
+    .giant-1 { font-size: min(17vw, 230px); color: var(--teal); background: linear-gradient(rgba(26,120,119,0.45), rgba(13,58,58,0.6)), url(https://images.pexels.com/photos/12912013/pexels-photo-12912013.jpeg?auto=compress&cs=tinysrgb&w=1800&q=75) center 35% / cover; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: pan 18s ease-in-out infinite alternate; }
+    .giant-2 { font-size: min(10vw, 136px); color: var(--teal); margin-top: 4px; }
+    .giant-2 span { color: var(--orange); }
+    @keyframes pan { to { background-position: center 65%; } }
+    .hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap; margin-top: clamp(28px, 4vw, 44px); padding-top: 28px; border-top: 1.5px solid rgba(13,58,58,0.15); }
+    .hero .hero-row p { margin-top: 0; font-size: 1.12rem; line-height: 1.6; max-width: 560px; color: var(--ink); }
+    .hero .hero-row p b { font-weight: 700; }
+    .stmt { background: var(--white); padding: clamp(80px, 11vw, 150px) 0; }
+    .stmt p { font-family: var(--body); font-size: clamp(1.9rem, 4vw, 3.4rem); line-height: 1.14; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); max-width: 22ch; }
+    .stmt .w { transition: opacity 0.4s, filter 0.4s; }
+    .stmt .dim { opacity: 0.16; filter: blur(2px); }
+    .stmt .or { color: var(--orange); }
+    @media (prefers-reduced-motion: reduce) { .stmt .dim { opacity: 1; filter: none; } .giant-1 { animation: none; } }
+    .hero-old { display: none; }
     .hero-in {
       display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center;
       min-height: min(720px, 86vh); padding-top: 64px; padding-bottom: 64px;
@@ -266,15 +287,17 @@
 
 <!-- HERO -->
 <header class="hero">
-  <div class="wrap hero-in">
-    <div>
-      <h1 class="h-display">Get seen.<br><span class="alt">Get results.</span></h1>
-      <p>SiteSeen Media is a boutique media buying and consulting agency. We plan, buy, and optimize paid media across search, social, programmatic, video, audio, and digital out-of-home, so every dollar works harder and your brand lands in front of the right people.</p>
-      <div class="hero-cta">
+  <div class="wrap">
+    <h1><span class="giant giant-1" style="display:block">Get seen</span><span class="giant giant-2" style="display:block">Get results<span>.</span></span></h1>
+    <div class="hero-row">
+      <p><b>Boutique media buying and consulting.</b> We plan, buy, and optimize paid media across search, social, programmatic, video, audio, and digital out-of-home, so every dollar works harder and your brand lands in front of the right people.</p>
+      <div class="hero-cta" style="margin-top:0">
         <a href="#contact" class="btn btn-teal">Book a strategy call</a>
-        <a href="#services" class="btn btn-ghost">What we do</a>
+        <a href="#services" class="btn btn-outline">What we do</a>
       </div>
     </div>
+  </div>
+  <div class="hero-old">
     <div class="collage" aria-hidden="true">
       <div class="c-dot"></div>
       <div class="c-grid"></div>
@@ -297,6 +320,13 @@
     </div>
   </div>
 </div>
+
+<!-- STATEMENT -->
+<section class="stmt">
+  <div class="wrap">
+    <p id="stmt">We help growing brands get in front of the people who matter, then keep tuning until every dollar is working and your business is impossible to miss. That is what it means to be <span class="or">seen.</span></p>
+  </div>
+</section>
 
 <!-- SERVICES -->
 <section id="services">
@@ -438,7 +468,7 @@
   <div class="wrap foot-in">
     <a href="#" class="brand"><svg class="logo" style="width:30px;border-radius:7px;overflow:hidden" aria-label="SiteSeen Media"><use href="#ss-logo"/></svg><span class="brand-name" style="font-size:1.1rem">SiteSeen <span>Media</span></span></a>
     <span>Media buying &amp; consulting</span>
-    <span>© 2026 SiteSeen Media &nbsp;·&nbsp; v3.3</span>
+    <span>© 2026 SiteSeen Media &nbsp;·&nbsp; v3.4</span>
   </div>
 </footer>
 
@@ -447,6 +477,24 @@
     entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 60); io.unobserve(e.target); } });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  (function () {
+    const p = document.getElementById('stmt'); if (!p) return;
+    let h = '';
+    p.childNodes.forEach(n => {
+      if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach(t => { h += /\S/.test(t) ? '<span class="w dim">' + t + '</span>' : t; });
+      else h += '<span class="w dim or">' + n.textContent + '</span>';
+    });
+    p.innerHTML = h;
+    const ws = p.querySelectorAll('.w');
+    const upd = () => {
+      const r = p.getBoundingClientRect(), vh = window.innerHeight;
+      const pr = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      const n = Math.round(pr * ws.length);
+      ws.forEach((w, i) => w.classList.toggle('dim', i >= n));
+    };
+    window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+  })();
 
   async function handleNotify() {
     const input = document.getElementById('emailInput');
